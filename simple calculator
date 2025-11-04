@@ -1,0 +1,78 @@
+<?php
+$result = '';
+if(isset($_POST['submit'])){
+    $num1 = $_POST['num1'];
+    $num2 = $_POST['num2'];
+    $operator = $_POST['operator'];
+
+    switch($operator){
+        case "Add":
+            $result = $num1 + $num2;
+            break;
+        case "Subtract":
+            $result = $num1 - $num2;
+            break;
+        case "Multiply":
+            $result = $num1 * $num2;
+            break;
+        case "Divide":
+            if($num2 != 0){
+                $result = $num1 / $num2;
+            } else {
+                $result = "Cannot divide by zero";
+            }
+            break;
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Calculator</title>
+<style>
+    body { font-family: Arial; text-align:center; margin-top:50px; }
+    input, select { padding:10px; margin:5px; font-size:16px; }
+    button { padding:10px 20px; font-size:16px; cursor:pointer; }
+    .result { margin-top:20px; font-size:20px; color: green; }
+</style>
+<script>
+function validateForm() {
+    let num1 = document.forms["calcForm"]["num1"].value;
+    let num2 = document.forms["calcForm"]["num2"].value;
+    if(num1 == "" || num2 == "") {
+        alert("Please enter both numbers");
+        return false;
+    }
+    if(isNaN(num1) || isNaN(num2)) {
+        alert("Please enter valid numbers");
+        return false;
+    }
+    return true;
+}
+</script>
+</head>
+<body>
+
+<h1>Simple Calculator</h1>
+
+<form name="calcForm" method="post" onsubmit="return validateForm();">
+    <input type="text" name="num1" placeholder="Number 1" value="<?php echo isset($num1) ? $num1 : ''; ?>">
+    <input type="text" name="num2" placeholder="Number 2" value="<?php echo isset($num2) ? $num2 : ''; ?>"><br>
+    <select name="operator">
+        <option value="Add">Add</option>
+        <option value="Subtract">Subtract</option>
+        <option value="Multiply">Multiply</option>
+        <option value="Divide">Divide</option>
+    </select><br>
+    <button type="submit" name="submit">Calculate</button>
+</form>
+
+<div class="result">
+    <?php if($result !== '') { echo "Result: ".$result; } ?>
+</div>
+
+</body>
+</html>
+
